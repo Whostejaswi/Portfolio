@@ -1,0 +1,124 @@
+/* ===========================================================
+   Home page: front door → quote hallway → cockpit
+   body[data-state]: door | opening | hall | boarding | cockpit | diving | flat
+   =========================================================== */
+
+/* a still of the door shows instantly; the live 3D scene fades in over it.
+   Re-take the two images if the door artwork in journey.js changes. */
+body[data-page="home"][data-state="door"] { background: #061513 url("../assets/web/door.webp") center / auto 100% no-repeat; }
+@media (max-aspect-ratio: 3 / 5) { body[data-page="home"][data-state="door"] { background-image: url("../assets/web/door-tall.webp"); background-size: cover; } }
+body[data-page="home"] { background: #061513; overflow: hidden; height: 100dvh; }
+
+.stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; opacity: 0; transition: opacity 0.9s ease; }
+.ready .stage { opacity: 1; }
+.veil { position: fixed; inset: 0; z-index: 150; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; background: #061513; }
+.veil.on { opacity: 1; }
+
+.home-ui { position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0.45s; }
+[data-state="door"] .ui-door, [data-state="hall"] .ui-hall, [data-state="cockpit"] .ui-cockpit { opacity: 1; visibility: visible; }
+.home-ui button, .home-ui a { pointer-events: auto; }
+
+body[data-page="home"] .site-header { background: none; pointer-events: none; transition: opacity 0.4s ease; }
+body[data-page="home"] .site-header > * { pointer-events: auto; }
+[data-state="door"] .logo { visibility: hidden; }
+[data-state="diving"] .site-header { opacity: 0; }
+
+/* ---------- door ---------- */
+.door-sign { position: absolute; left: 0; right: 0; top: clamp(58px, 8.4vh, 96px); padding: 0 18px; text-align: center; }
+.ui-door h1 { color: #ece4d0; font-family: "IM Fell English", Georgia, serif; font-size: min(8.4vw, 15.5vh); line-height: 0.95; font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
+.ui-door .intro { margin: 0.6em auto 0; max-width: 34em; color: #eaf6ef; font-size: clamp(1.06rem, 1.5vw, 1.3rem); line-height: 1.35; text-wrap: balance; text-shadow: 0 1px 10px rgba(8, 18, 54, 0.7); }
+.door-actions { position: absolute; left: 0; right: 0; bottom: max(24px, env(safe-area-inset-bottom)); display: flex; justify-content: center; align-items: center; gap: 10px; }
+
+.key {
+  font: 600 1rem/1 var(--font-display); color: #061513; background: var(--coral);
+  border: 0; border-radius: 9px; padding: 0 22px; min-height: 50px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  transition: background 0.2s ease;
+}
+.key:hover { background: #e9a684; }
+.key.quiet { background: #ece4d0; }
+.key.quiet:hover { background: #fff; }
+.key.square { width: 50px; padding: 0; }
+.key svg { width: 20px; height: 20px; flex: none; }
+
+/* ---------- hallway ---------- */
+.hall-hint {
+  position: absolute; left: 50%; bottom: calc(max(22px, env(safe-area-inset-bottom)) + 84px); transform: translate(-50%, 10px);
+  width: max-content; max-width: 90vw; padding: 11px 18px; border-radius: 12px; background: #04100d; color: #ece4d0;
+  font-size: 0.98rem; text-align: center; opacity: 0; transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.hall-hint.show { opacity: 1; transform: translate(-50%, 0); }
+.hall-hint .touch { display: none; }
+@media (pointer: coarse) { .hall-hint .mouse { display: none; } .hall-hint .touch { display: inline; } }
+.hall-bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(22px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; }
+.hall-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(16, 38, 58, 0.5); }
+.hall-progress i { display: block; height: 100%; background: var(--coral); transform: scaleX(0); transform-origin: left; }
+
+/* ---------- cockpit ---------- */
+/* each label rides on its window; 1em = 1% of the window's width */
+.worlds { position: static; }
+.worlds li { display: contents; }
+.worlds a {
+  position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
+  color: #fff; visibility: hidden; will-change: transform; border-radius: 14%; padding-top: 6.5em;
+}
+.worlds .w-name { font-family: var(--font-display); font-weight: 700; font-size: 13em; line-height: 0.95; letter-spacing: -0.03em; text-shadow: 0 0.03em 0.25em rgba(10, 23, 56, 0.35); }
+.worlds .w-line { font-size: max(15px, 3.1em); line-height: 1.3; margin-top: 0.45em; max-width: 25em; text-wrap: balance; text-shadow: 0 1px 8px rgba(10, 23, 56, 0.65); }
+.home-ui .worlds a { pointer-events: none; } /* drags pass through to the cockpit; the button still clicks */
+.worlds .w-go {
+  pointer-events: auto;
+  margin-top: auto; font: 600 max(15px, 2.7em) / 1 var(--font-display); background: #04100d; color: #ece4d0; border-radius: 12px;
+  padding: 0.95em 1.35em; transition: background 0.2s ease, color 0.2s ease;
+}
+.worlds a:hover .w-go, .worlds a:focus-visible .w-go { background: var(--coral); color: #061513; }
+.worlds a:focus-visible { outline: none; }
+.worlds a:focus-visible .w-go { outline: 3px solid #fff; outline-offset: 3px; }
+.win-art { display: none; }
+
+.turn { position: absolute; top: 50%; margin-top: -25px; }
+.turn.prev { left: max(14px, 1.6vw); } .turn.next { right: max(14px, 1.6vw); }
+.deck { position: absolute; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom)); display: flex; justify-content: center; padding: 0 14px; }
+.deck-in {
+  display: flex; align-items: center; gap: 4px; max-width: 100%; overflow-x: auto; scrollbar-width: none; pointer-events: auto;
+  background: rgba(4, 16, 13, 0.92); border: 1px solid rgba(194, 164, 106, 0.45); border-radius: 11px; padding: 5px;
+}
+.deck-in::-webkit-scrollbar { display: none; }
+.deck button { flex: none; min-height: 44px; padding: 0 15px; border: 0; border-radius: 7px; background: none; color: #b9c9bf; font: 500 1rem/1 var(--font-display); transition: background 0.2s ease, color 0.2s ease; }
+.deck button:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.deck button[aria-current] { background: var(--coral); color: #061513; font-weight: 700; }
+.deck .to-hall { color: #e6b39f; }
+.turn:disabled { display: none; }
+
+@media (max-width: 760px) {
+  .turn { top: auto; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 74px); margin: 0; }
+  .door-sign { top: 78px; }
+  .ui-door h1 { font-size: min(17.5vw, 11vh); }
+  .hall-bar { gap: 8px; }
+  .hall-bar .key { white-space: nowrap; font-size: 0.97rem; }
+  .hall-bar .key:not(.square) { padding: 0 14px; }
+}
+@media (max-height: 560px) {
+  .ui-door .intro { display: none; }
+  .door-sign { top: 12px; }
+  .ui-door h1 { font-size: 14vh; }
+}
+
+/* the quotes as plain text: for screen readers, and for the fallback */
+.stories { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- fallback when the browser has no WebGL ---------- */
+body[data-state="flat"] { overflow: auto; height: auto; }
+[data-state="flat"] .stage, [data-state="flat"] .ui-hall, [data-state="flat"] .veil, [data-state="flat"] .door-actions, [data-state="flat"] .turn, [data-state="flat"] .deck { display: none; }
+[data-state="flat"] .home-ui { position: static; opacity: 1; visibility: visible; pointer-events: auto; }
+[data-state="flat"] .ui-door { padding: 130px var(--pad) 20px; }
+[data-state="flat"] .door-sign { position: static; }
+[data-state="flat"] .stories { position: static; width: auto; height: auto; clip-path: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; padding: 30px var(--pad); }
+[data-state="flat"] .stories h2 { display: none; }
+[data-state="flat"] .stories figure { padding: 24px; border-radius: 16px; background: #ece4d0; color: #061513; }
+[data-state="flat"] .stories blockquote { font: 700 1.35rem/1.2 var(--font-display); margin-bottom: 12px; }
+[data-state="flat"] .worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 26px; padding: 30px var(--pad) 90px; }
+[data-state="flat"] .home-ui .worlds a { pointer-events: auto; }
+[data-state="flat"] .worlds a { position: relative; visibility: visible; aspect-ratio: 4 / 3; font-size: 3.6px; overflow: hidden; padding: 26px 18px; border-radius: 56px; border: 9px solid #c2a46a; outline: 3px solid var(--ink); }
+[data-state="flat"] .worlds a > span:not(.win-art) { position: relative; z-index: 1; }
+[data-state="flat"] .win-art { display: block; position: absolute; inset: 0; }
+[data-state="flat"] .win-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

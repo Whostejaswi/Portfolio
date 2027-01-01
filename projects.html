@@ -2,121 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Projects — Tejaswi Krishnaraj</title>
+<meta name="description" content="A startup product, a research app, and a few hackathon ideas that refused to stay on the whiteboard." />
+<meta name="theme-color" content="#061513" />
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Familjen+Grotesk:wght@500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body data-page="projects">
 
-<div class="site-loader" data-site-loader aria-hidden="true">
-  <div class="loader-quote">
-    <div class="lq-text" data-loader-quote></div>
-    <div class="lq-rule"></div>
-  </div>
-</div>
-
 <header class="site-header">
-  <a href="index.html" class="logo">tejaswi</a>
-  <button class="menu-btn" data-menu-open>
-    <span class="bars"><span></span><span></span><span></span></span>
-    menu
-  </button>
+  <div class="head-left"><a class="key small" href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Cockpit</a><a href="index.html#projects" class="logo">Tejaswi</a></div>
+  <button class="menu-btn" data-menu-open aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
 </header>
 
-<nav class="nav-overlay">
-  <button class="nav-overlay-close" data-menu-close>close</button>
+<nav class="nav-overlay" id="site-menu" aria-label="Site menu">
+  <button class="nav-overlay-close" data-menu-close>Close</button>
   <ul class="nav-links">
-    <li><a data-page="home" href="index.html"><span class="num">00</span> home</a></li>
-    <li><a data-page="about" href="about.html"><span class="num">01</span> about</a></li>
-    <li><a data-page="projects" href="projects.html" class="active"><span class="num">02</span> projects</a></li>
-    <li><a data-page="skills" href="skills.html"><span class="num">03</span> skills</a></li>
-    <li><a data-page="experience" href="experience.html"><span class="num">04</span> experience</a></li>
-    <li><a data-page="protosem" href="protosem.html"><span class="num">05</span> protosem</a></li>
-    <li><a data-page="iot" href="iot.html"><span class="num">06</span> iot</a></li>
+    <li><a data-nav="about" href="about.html">About</a></li>
+    <li><a data-nav="experience" href="experience.html">Experience</a></li>
+    <li><a data-nav="projects" href="projects.html" aria-current="page">Projects</a></li>
+    <li><a data-nav="skills" href="skills.html">Skills</a></li>
   </ul>
   <div class="nav-footer">
+    <a href="index.html">Front door</a>
     <a href="mailto:tejaswi.shj2006@gmail.com">tejaswi.shj2006@gmail.com</a>
-    <a href="https://github.com/Whostejaswi" target="_blank" rel="noopener">github</a>
-    <a href="https://www.linkedin.com/in/tejaswi-k-2986b5255" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://github.com/Whostejaswi" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/tejaswi-k-2986b5255" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </nav>
 
 <main>
-  <section class="page-hero wrap">
-    <span class="eyebrow"><span class="dot"></span>02 — projects</span>
+  <section class="port">
+    <div class="port-art" data-world="projects" aria-hidden="true"></div>
+    <div class="port-text">
     <h1>Things I've built.</h1>
-    <p class="lede">A mix of embedded systems, machine learning, and the occasional weekend hackathon idea.</p>
+    <p class="lede">A startup product, a research app, and a few hackathon ideas that refused to stay on the whiteboard.</p>
+    </div>
   </section>
 
   <section class="wrap">
     <div class="project-list">
 
-      <a class="project-row" href="project-autipath.html">
-        <span class="pr-num">01</span>
-        <div class="pr-body">
-          <h3>AutiPath</h3>
+      <article class="proj">
+        <a class="proj-shot" href="project-vidhataa.html" tabindex="-1" aria-hidden="true"><img src="assets/web/projects/vidhataa.webp" width="1600" height="1000" alt="" loading="lazy"></a>
+        <div class="proj-body">
+          <h2><a href="project-vidhataa.html">Vidhataa</a></h2>
+          <p>AI contract drafting and review, signed off by an advocate</p>
+          <div class="pr-stack">RAG · LangGraph · FastAPI · PostgreSQL + pgvector</div>
+        </div>
+        <div class="proj-meta"><span class="status-pill wip"><span class="pip"></span>In progress</span>
+          <a class="proj-link" href="https://vidhataa.com" target="_blank" rel="noopener">Live site<span class="sr"> for Vidhataa</span></a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <a class="proj-shot" href="project-kisandekhe.html" tabindex="-1" aria-hidden="true"><img src="assets/web/projects/kisandekhe.webp" width="1600" height="1000" alt="" loading="lazy"></a>
+        <div class="proj-body">
+          <h2><a href="project-kisandekhe.html">KisanDekhe</a></h2>
+          <p>Ten-day early warning for crop stress, from satellite and weather data</p>
+          <div class="pr-stack">XGBoost · Google Earth Engine · Leaflet</div>
+        </div>
+        <div class="proj-meta"><span class="status-pill"><span class="pip"></span>Completed</span>
+          <a class="proj-link" href="https://github.com/Whostejaswi/KisanDekhe" target="_blank" rel="noopener">GitHub<span class="sr"> for KisanDekhe</span></a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <a class="proj-shot" href="project-autipath.html" tabindex="-1" aria-hidden="true"><img src="assets/web/projects/autipath.webp" width="1600" height="1412" alt="" loading="lazy"></a>
+        <div class="proj-body">
+          <h2><a href="project-autipath.html">AutiPath</a></h2>
+          <p>Indoor navigation for autistic children</p>
           <div class="pr-stack">React Native · BLE + QR Positioning · Dijkstra Routing</div>
         </div>
-        <span class="pr-status wip"><span class="pip"></span>In progress</span>
-      </a>
-
-      <a class="project-row" href="project-curateai.html">
-        <span class="pr-num">02</span>
-        <div class="pr-body">
-          <h3>CurateAI</h3>
-          <div class="pr-stack">React · Content Curation · YouTube + PDF Retrieval</div>
+        <div class="proj-meta"><span class="status-pill wip"><span class="pip"></span>In progress</span>
+          <a class="proj-link" href="https://github.com/Whostejaswi/Auti-Path" target="_blank" rel="noopener">GitHub<span class="sr"> for AutiPath</span></a>
         </div>
-        <span class="pr-status wip"><span class="pip"></span>In progress</span>
-      </a>
+      </article>
 
-      <a class="project-row" href="project-roadsos.html">
-        <span class="pr-num">03</span>
-        <div class="pr-body">
-          <h3>RoadSOS</h3>
+      <article class="proj">
+        <a class="proj-shot" href="project-roadsos.html" tabindex="-1" aria-hidden="true"><img src="assets/web/projects/roadsos.webp" width="1600" height="914" alt="" loading="lazy"></a>
+        <div class="proj-body">
+          <h2><a href="project-roadsos.html">RoadSOS</a></h2>
+          <p>Finds trauma care after a road accident, even offline</p>
           <div class="pr-stack">Python · FastAPI · MySQL · OpenStreetMap</div>
         </div>
-        <span class="pr-status"><span class="pip"></span>completed</span>
-      </a>
-
-      <a class="project-row" href="project-smart-waste.html">
-        <span class="pr-num">04</span>
-        <div class="pr-body">
-          <h3>Smart Waste Management System</h3>
-          <div class="pr-stack">YOLOv8 · Raspberry Pi · IoT Sensors</div>
+        <div class="proj-meta"><span class="status-pill"><span class="pip"></span>Completed</span>
+          <a class="proj-link" href="https://github.com/Whostejaswi/RoadSOS" target="_blank" rel="noopener">GitHub<span class="sr"> for RoadSOS</span></a>
         </div>
-        <span class="pr-status"><span class="pip"></span>completed</span>
-      </a>
+      </article>
 
-      <a class="project-row" href="project-flight-delay.html">
-        <span class="pr-num">05</span>
-        <div class="pr-body">
-          <h3>Flight Delay &amp; Cancellation Analysis</h3>
+      <article class="proj">
+        <a class="proj-shot" href="project-flight-delay.html" tabindex="-1" aria-hidden="true"><img src="assets/web/projects/flight-delay.webp" width="1173" height="667" alt="" loading="lazy"></a>
+        <div class="proj-body">
+          <h2><a href="project-flight-delay.html">Flight Delay &amp; Cancellation Analysis</a></h2>
+          <p>What 200,000 flights say about delays</p>
           <div class="pr-stack">Python · PCA · Power BI</div>
         </div>
-        <span class="pr-status"><span class="pip"></span>completed</span>
-      </a>
+        <div class="proj-meta"><span class="status-pill"><span class="pip"></span>Completed</span>
+          <a class="proj-link" href="https://github.com/Whostejaswi/Airline-Flight-Delay-Analysis" target="_blank" rel="noopener">GitHub<span class="sr"> for Flight Delay &amp; Cancellation Analysis</span></a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <a class="proj-shot" href="project-curateai.html" tabindex="-1" aria-hidden="true"><img src="assets/web/projects/curateai.webp" width="1440" height="900" alt="" loading="lazy"></a>
+        <div class="proj-body">
+          <h2><a href="project-curateai.html">CurateAI</a></h2>
+          <p>Turns a topic into a learning path</p>
+          <div class="pr-stack">React · Content Curation · YouTube + PDF Retrieval</div>
+        </div>
+        <div class="proj-meta"><span class="status-pill wip"><span class="pip"></span>In progress</span>
+        </div>
+      </article>
 
     </div>
   </section>
+
+  <nav class="next wrap" aria-label="Keep exploring">
+    <a class="next-port" href="skills.html">
+      <span class="port-art" data-world="skills" aria-hidden="true"></span>
+      <span class="next-text"><span>Next window</span><strong>Skills</strong></span>
+    </a>
+  </nav>
 </main>
 
 <footer class="site-footer">
   <div class="footer-grid">
-    <div class="footer-credit">designed &amp; built by Tejaswi Krishnaraj</div>
+    <div class="footer-credit">Designed, drawn in code and built by Tejaswi Krishnaraj</div>
     <div class="footer-links">
-      <a href="mailto:tejaswi.shj2006@gmail.com">email</a>
-      <a href="https://github.com/Whostejaswi" target="_blank" rel="noopener">github</a>
-      <a href="https://www.linkedin.com/in/tejaswi-k-2986b5255" target="_blank" rel="noopener">linkedin</a>
+      <a href="mailto:tejaswi.shj2006@gmail.com">Email</a>
+      <a href="https://github.com/Whostejaswi" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/tejaswi-k-2986b5255" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </footer>
 
+<script src="js/pastel.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

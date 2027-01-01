@@ -2,100 +2,159 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Skills — Tejaswi Krishnaraj</title>
+<meta name="description" content="Everything I’ve picked up at Forge, at Quenta and across my projects, grouped by where I use it." />
+<meta name="theme-color" content="#061513" />
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Familjen+Grotesk:wght@500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body data-page="skills">
 
-<div class="site-loader" data-site-loader aria-hidden="true">
-  <div class="loader-quote">
-    <div class="lq-text" data-loader-quote></div>
-    <div class="lq-rule"></div>
-  </div>
-</div>
-
 <header class="site-header">
-  <a href="index.html" class="logo">tejaswi</a>
-  <button class="menu-btn" data-menu-open>
-    <span class="bars"><span></span><span></span><span></span></span>
-    menu
-  </button>
+  <div class="head-left"><a class="key small" href="index.html#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Cockpit</a><a href="index.html#skills" class="logo">Tejaswi</a></div>
+  <button class="menu-btn" data-menu-open aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
 </header>
 
-<nav class="nav-overlay">
-  <button class="nav-overlay-close" data-menu-close>close</button>
+<nav class="nav-overlay" id="site-menu" aria-label="Site menu">
+  <button class="nav-overlay-close" data-menu-close>Close</button>
   <ul class="nav-links">
-    <li><a data-page="home" href="index.html"><span class="num">00</span> home</a></li>
-    <li><a data-page="about" href="about.html"><span class="num">01</span> about</a></li>
-    <li><a data-page="projects" href="projects.html"><span class="num">02</span> projects</a></li>
-    <li><a data-page="skills" href="skills.html" class="active"><span class="num">03</span> skills</a></li>
-    <li><a data-page="experience" href="experience.html"><span class="num">04</span> experience</a></li>
-    <li><a data-page="protosem" href="protosem.html"><span class="num">05</span> protosem</a></li>
-    <li><a data-page="iot" href="iot.html"><span class="num">06</span> iot</a></li>
+    <li><a data-nav="about" href="about.html">About</a></li>
+    <li><a data-nav="experience" href="experience.html">Experience</a></li>
+    <li><a data-nav="projects" href="projects.html">Projects</a></li>
+    <li><a data-nav="skills" href="skills.html" aria-current="page">Skills</a></li>
   </ul>
   <div class="nav-footer">
+    <a href="index.html">Front door</a>
     <a href="mailto:tejaswi.shj2006@gmail.com">tejaswi.shj2006@gmail.com</a>
-    <a href="https://github.com/Whostejaswi" target="_blank" rel="noopener">github</a>
-    <a href="https://www.linkedin.com/in/tejaswi-k-2986b5255" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://github.com/Whostejaswi" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/tejaswi-k-2986b5255" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </nav>
 
 <main>
-  <section class="page-hero wrap">
-    <span class="eyebrow"><span class="dot"></span>03 — skills</span>
+  <section class="port">
+    <div class="port-art" data-world="skills" aria-hidden="true"></div>
+    <div class="port-text">
     <h1>Tools of the trade.</h1>
-    <p class="lede">Languages, frameworks, and the coursework underneath all of it.</p>
+    <p class="lede">Everything I’ve picked up at Forge, at Quenta and across my projects, grouped by where I use it.</p>
+    </div>
   </section>
 
   <section class="wrap">
     <div class="skills-layout">
 
       <div class="accordion-list">
-
         <div class="accordion-item open" data-accordion>
           <button class="accordion-trigger" type="button" data-accordion-trigger>
             <div class="at-left"><h3>Languages</h3><span class="at-tagline">what I actually write code in</span></div>
-            <div class="at-right"><span class="at-count">5</span><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
           </button>
           <div class="accordion-panel"><div class="accordion-panel-inner">
-            <ul class="skill-list"><li>Python</li><li>C++</li><li>C</li><li>Java</li><li>SQL</li></ul>
+            <ul class="skill-list"><li>Python</li><li>C++</li><li>C</li><li>SQL</li><li>Java</li><li>JavaScript</li><li>TypeScript</li></ul>
+          </div></div>
+        </div>
+
+        <div class="accordion-item open" data-accordion>
+          <button class="accordion-trigger" type="button" data-accordion-trigger>
+            <div class="at-left"><h3>AI &amp; LLM</h3><span class="at-tagline">behind Vidhataa’s agents</span></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </button>
+          <div class="accordion-panel"><div class="accordion-panel-inner">
+            <ul class="skill-list"><li>RAG</li><li>LangChain</li><li>LangGraph</li><li>Multi-agent workflows</li><li>Vector search (pgvector)</li><li>Rule-based guardrails</li><li>NetworkX</li></ul>
           </div></div>
         </div>
 
         <div class="accordion-item" data-accordion>
           <button class="accordion-trigger" type="button" data-accordion-trigger>
-            <div class="at-left"><h3>ML &amp; data tools</h3><span class="at-tagline">for models, dashboards, and everything in between</span></div>
-            <div class="at-right"><span class="at-count">7</span><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+            <div class="at-left"><h3>Backend &amp; databases</h3><span class="at-tagline">Vidhataa, RoadSOS</span></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
           </button>
           <div class="accordion-panel"><div class="accordion-panel-inner">
-            <ul class="skill-list"><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>Scikit-Learn</li><li>YOLOv8</li><li>Power BI</li></ul>
+            <ul class="skill-list"><li>FastAPI</li><li>Flask</li><li>REST APIs</li><li>PostgreSQL</li><li>MySQL</li><li>Supabase Auth</li><li>Role-based access control</li><li>Firebase</li></ul>
+          </div></div>
+        </div>
+
+        <div class="accordion-item" data-accordion>
+          <button class="accordion-trigger" type="button" data-accordion-trigger>
+            <div class="at-left"><h3>Machine learning &amp; data</h3><span class="at-tagline">KisanDekhe, flight delay analysis</span></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </button>
+          <div class="accordion-panel"><div class="accordion-panel-inner">
+            <ul class="skill-list"><li>scikit-learn</li><li>XGBoost</li><li>YOLOv8</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>Power BI</li><li>Google Earth Engine</li></ul>
+          </div></div>
+        </div>
+
+        <div class="accordion-item" data-accordion>
+          <button class="accordion-trigger" type="button" data-accordion-trigger>
+            <div class="at-left"><h3>Mobile &amp; web</h3><span class="at-tagline">AutiPath, CurateAI, dashboards</span></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </button>
+          <div class="accordion-panel"><div class="accordion-panel-inner">
+            <ul class="skill-list"><li>React Native</li><li>React</li><li>React Navigation</li><li>Streamlit</li><li>Leaflet</li><li>Chart.js</li><li>Three.js</li></ul>
+          </div></div>
+        </div>
+
+        <div class="accordion-item" data-accordion>
+          <button class="accordion-trigger" type="button" data-accordion-trigger>
+            <div class="at-left"><h3>Embedded &amp; IoT</h3><span class="at-tagline">ProtoSem, Aira Racing</span></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </button>
+          <div class="accordion-panel"><div class="accordion-panel-inner">
+            <ul class="skill-list"><li>ESP32 firmware</li><li>Arduino</li><li>MQTT</li><li>HTTP</li><li>IFTTT</li><li>Sensor interfacing</li><li>Signal validation</li><li>Soldering</li></ul>
+          </div></div>
+        </div>
+
+        <div class="accordion-item" data-accordion>
+          <button class="accordion-trigger" type="button" data-accordion-trigger>
+            <div class="at-left"><h3>Design &amp; prototyping</h3><span class="at-tagline">learnt by making, at Forge</span></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </button>
+          <div class="accordion-panel"><div class="accordion-panel-inner">
+            <ul class="skill-list"><li>Fusion 360</li><li>Laser cutting (RDWorks)</li><li>3D printing (Bambu Studio)</li><li>UI/UX and wireframing</li><li>MIT App Inventor</li></ul>
+          </div></div>
+        </div>
+
+        <div class="accordion-item" data-accordion>
+          <button class="accordion-trigger" type="button" data-accordion-trigger>
+            <div class="at-left"><h3>Building a product</h3><span class="at-tagline">what co-founding taught me</span></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </button>
+          <div class="accordion-panel"><div class="accordion-panel-inner">
+            <ul class="skill-list"><li>Customer discovery</li><li>Problem validation</li><li>Pitching</li><li>Product requirements</li><li>Leading a team</li></ul>
+          </div></div>
+        </div>
+
+        <div class="accordion-item" data-accordion>
+          <button class="accordion-trigger" type="button" data-accordion-trigger>
+            <div class="at-left"><h3>Tools</h3><span class="at-tagline">open on my laptop most days</span></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </button>
+          <div class="accordion-panel"><div class="accordion-panel-inner">
+            <ul class="skill-list"><li>Git</li><li>GitHub</li><li>Linux (Ubuntu)</li><li>Android Studio</li></ul>
           </div></div>
         </div>
 
         <div class="accordion-item" data-accordion>
           <button class="accordion-trigger" type="button" data-accordion-trigger>
             <div class="at-left"><h3>Currently exploring</h3><span class="at-tagline">still learning, always building</span></div>
-            <div class="at-right"><span class="at-count">7</span><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
           </button>
           <div class="accordion-panel"><div class="accordion-panel-inner">
-            <ul class="skill-list">
-              <li>Embedded Firmware (ESP32)</li><li>BLE Positioning</li><li>Computational Neuroscience</li>
-              <li>React</li><li>JavaScript</li><li>Node.js</li><li>App Development</li>
-            </ul>
+            <ul class="skill-list"><li>BLE positioning</li><li>Computational neuroscience</li><li>Node.js</li></ul>
           </div></div>
         </div>
 
         <div class="accordion-item" data-accordion>
           <button class="accordion-trigger" type="button" data-accordion-trigger>
             <div class="at-left"><h3>Relevant coursework</h3><span class="at-tagline">the theory behind the tools</span></div>
-            <div class="at-right"><span class="at-count">7</span><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+            <div class="at-right"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
           </button>
           <div class="accordion-panel"><div class="accordion-panel-inner">
             <ul class="skill-list">
@@ -109,14 +168,6 @@
 
       <aside class="side-rail">
         <div class="side-box">
-          <h4>Programming languages</h4>
-          <div class="sb-row">Python</div>
-          <div class="sb-row">C++</div>
-          <div class="sb-row">C</div>
-          <div class="sb-row">Java</div>
-          <div class="sb-row">SQL</div>
-        </div>
-        <div class="side-box">
           <h4>Languages I speak</h4>
           <div class="sb-row">English <span class="sb-tag fluent">fluent</span></div>
           <div class="sb-row">Tamil <span class="sb-tag fluent">fluent</span></div>
@@ -128,19 +179,27 @@
 
     </div>
   </section>
+
+  <nav class="next wrap" aria-label="Keep exploring">
+    <a class="next-port" href="about.html">
+      <span class="port-art" data-world="about" aria-hidden="true"></span>
+      <span class="next-text"><span>Next window</span><strong>About</strong></span>
+    </a>
+  </nav>
 </main>
 
 <footer class="site-footer">
   <div class="footer-grid">
-    <div class="footer-credit">designed &amp; built by Tejaswi Krishnaraj</div>
+    <div class="footer-credit">Designed, drawn in code and built by Tejaswi Krishnaraj</div>
     <div class="footer-links">
-      <a href="mailto:tejaswi.shj2006@gmail.com">email</a>
-      <a href="https://github.com/Whostejaswi" target="_blank" rel="noopener">github</a>
-      <a href="https://www.linkedin.com/in/tejaswi-k-2986b5255" target="_blank" rel="noopener">linkedin</a>
+      <a href="mailto:tejaswi.shj2006@gmail.com">Email</a>
+      <a href="https://github.com/Whostejaswi" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/tejaswi-k-2986b5255" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </footer>
 
+<script src="js/pastel.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>
